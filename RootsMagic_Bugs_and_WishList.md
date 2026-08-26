@@ -1,10 +1,10 @@
-# Current Bugs That Annoy Me and a Design Change Wish List
+# Current Bugs That Annoy Me and a Wish List of Design Changes
 
 [Home](https://richardotter.github.io)
 
-Last Updated:  2026-03-15
+Last Updated:  2026-08-27
 
-Applies to RootsMagic on Windows, x64 edition, v 11.0.4
+Applies to RootsMagic on Windows, x64 edition, v 11.5.0
 
 ## Bugs
 
@@ -36,8 +36,6 @@ place, place detail, proven, primary, private is lost.
 
 **Same problem** when adding an Alt Name.
 
-The data was saved in earlier post 7 versions.
-
 Workaround:
 
 * after entering data in the Fact or Name fields, click the Check Mark button.
@@ -47,7 +45,7 @@ Workaround:
   the screen.
 
 If in doubt, look at the main fact listing in the edit window. If the new fact
-is blank, nothing has been saved.
+is blank, nothing has been saved. (or perhaps, the edit window has not yet been refreshed)
 
 ### The 'Pop Under' window bug
 
@@ -70,11 +68,18 @@ window below others because it is a modal window that should always stay on top.
 The problem mostly (but not exclusively) occurs for me when rapidly switching
 between Chrome and RM in copy and pasting operations.
 
-This the biggest software factor in slowing down my research.
-
 ### Media Tab
 
 Left and right side panel selections in Media Tab not always synchronized.
+
+RM Media refresh bug
+
+in a db with several media files
+add a media file A
+delete the file A on disk
+so a search in media page for file A (so only file A shows)
+try to delete the file by clicking on it thumbnail with the X. Can't select it.
+workaround, right click the left icon and it will refresh right hand side.
 
 Workaround:
 If the left and right side are not synchronized-
@@ -115,6 +120,11 @@ Can one merge citations when they are from different sources? If only citations
 from sources based on the same Source Template were shown, that would make
 sense.
 
+### Field and Note Editing
+
+Select a word and hit delete or backspace. Only the selected word is removed and
+there remain 2 spaces between words. This is not consistent with how shift-ctl-right is used to select word. shift-ctl-right includes the space char in the selection.
+
 ### Date entry
 
 In RM preferences, one can choose “Use the system settings” for “Date entry”.
@@ -125,6 +135,10 @@ not recognize ISO 8601 dates on input.
 
 Some RM code is still updating this as an integer giving only day level precision.
 Fix it so that the usual floating point number is inserted.
+
+### UTCModDate on some person records only has date, no time
+Not clear how this happens. Initial creation seems to add time, but not all methods of adding have been checked. Could be a subsequent update of the UTCModDate that just uses date.
+
 
 ## Design-Change Wish List
 
@@ -147,6 +161,7 @@ color assigned. (Study how TMG does this. Much better.)
 This should be the primary way of assigning a color to a person. (The transition
 could be implemented in parallel with current color model to avoid shock to old
 time users)
+
 
 ### De-normalized data
 
@@ -171,6 +186,7 @@ Use Marriage Sort date for arranging marriages on screen and in reports.
 
 Either give a spec for a standalone collation sequence,
 or use an off the shelf standard collation.
+Don't make it OS dependent. 
 
 ### Find person hot key
 
@@ -179,7 +195,8 @@ without filtering.
 Or some other way that will guarantee the full index is searched- name name or RIN.
 
 Currently-\
-Control-F almost works, but the People List could be filtered.\
+Control-F almost works, but the People List could be filtered.
+
 Control-S is not bad, but it is not an index, which has advantages over search.
 
 ### Share a Fact
@@ -191,6 +208,64 @@ share to and then type it in. I should just be able to point to anyone on screen
 and have the fact shared to that person.
 
 ## New Feature Wish List
+
+### New sort options for lists
+Most of the lists shown in RM would benefit from the addition of a sort method which helps the user find the record they were just working on, or had recently added. 
+Specifically -Places list, Source list, Citations list, Media list,Task list. 
+
+I'd like to see sort by the primary key, which would bring the last added records to the top and the UTCModDate, which would help find the last edited records.
+
+The problem being solved is when I am editing the record field of the list which is determining the sort order, say in the places list, I edit the Name field and I make an erroneous edit. The record now resorts and it can be very difficult to find again.
+
+Another example is also for places. After I have my place list all cleaned up and to my liking and I import record from Ancestry etc., new place records are created which likely will also need cleanup. It would be great if the newly added places were all together in the sorted list.
+
+
+### All numeric date interpretation
+
+RM v11 has a preference setting for how it interprets
+all numeric dates. The options are-
+Use system settings
+5/10/1959 means 10 May 1959
+5/10/1959 means 5 Oct 1959
+
+Looking at options 2 and 3, they deal with the ordering of
+month and day in all numeric dates.
+
+I don't understand why there are so many sources out there
+that use all numeric dates, but we have to deal with them,
+even if I never input them. (except for the ISO 8601 std format.)
+
+I deal with entering data form nations using both orderings.
+
+I'd like to request a third preference option in which
+neither ordering is assumed. All numeric dates would be accepted
+as text input and left as is.
+The user would then have to resolve the ambiguity by
+changing one of the numbers to a text month string.
+
+This is the easiest to implement enhancement.
+
+I'd suggest that how Ancestry.com accepts user input
+dates would be optimal, but much more difficult to program
+
+The difficulty arises when copying and pasting into date
+fields from sources that use all numeric dates. Sometimes
+the date is interpreted in the wrong way and it's up to
+the user to notice and fix.
+
+I understand, and appreciate, that the format selected
+is overridden by an input that could only be interpreted
+by the reverse ordering.
+
+SIDE NOTE-
+The option to "Use system settings" is not well defined.
+
+I set my Windows 11 setting- 
+Settings=>Time & language=>Date & Time=>Format=>Short Date
+to  YYY-MM-DD but RM does not accept dates in that
+format nor outputs dates in that format.
+
+So I'm not clear what this option means.
 
 ### Add additional sort options
 Add a sort option to most views that allows sorting by UTCModDate or Primary
@@ -207,6 +282,6 @@ use and disclosed on case by case.
 ### Allow command line options
 
 I would like to specify the database to open on a command line.
- 
-### Add an AI assisted option to look for possible duplicates in Places List
 
+### Duplicates in PlaceList
+Add an AI assisted option to look for possible duplicates in Places List
