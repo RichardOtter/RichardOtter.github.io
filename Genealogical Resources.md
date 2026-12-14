@@ -1,6 +1,6 @@
 # Genealogical Online Resources
 
-Last Update: 2026-03-15
+Last Update: 2026-08-26
 
 [Home](https://richardotter.github.io)
 
@@ -115,6 +115,10 @@ Ancestry DNA Users group at FaceBook\
 
 <https://www.facebook.com/groups/genealogysquad>
 
+### Stack Exchange - Genealogy & Family History
+
+<https://genealogy.stackexchange.com/>
+
 ### Genealogical Evidence
 
 <https://www.evidenceexplained.com/>
@@ -142,3 +146,12 @@ Catholic archive in Würzburg. Bayern Church records for the region\
 
 Newspaper for Lohr am Main region\
 <https://www.medienhaus-main-echo.de/tag/lohr-am-main/>
+
+#### Unterfranken newspapers
+
+Main-Post
+<https://www.mainpost.de/>
+
+MainEcho
+<https://www.main-echo.de/>
+
