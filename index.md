@@ -100,7 +100,7 @@ That means that I've done a reasonable amount of testing and the
 documentation is accurate.
 Each is documented by a ReadMe.txt file.
 
-[Here](https://github.com/RichardOtter/Genealogy-scripts/blob/{{release_tag}}/doc/_ReadMe%20Top%20Level.txt) is the top level ReadMe file that gives a overview.
+[Here](https://github.com/RichardOtter/Genealogy-scripts/blob/{{page.release_tag}}/doc/_ReadMe%20Top%20Level.txt) is the top level ReadMe file that gives a overview.
 The details for each utility are in the ReaadMe Files linked below.
 
 ### Download the utility apps <a id="download"></a>
@@ -130,7 +130,7 @@ That zip file will contain everything you need to get started.
 
 ### [Media Files Helper Utility: "TestExternalFiles"](https://RichardOtter.GitHub.io/#download) <a id="tef"></a>
 <!-- link to web page on this site -->
-[ReadMe file](https://github.com/RichardOtter/Genealogy-scripts/blob/{{release_tag}}/Test%20external%20files/ReadMe.txt)
+[ReadMe file](https://github.com/RichardOtter/Genealogy-scripts/blob/{{page.release_tag}}/Test%20external%20files/ReadMe.txt)
 
 A utility application that can help maintain integrity of the external
 file links in RootsMagic.
@@ -152,7 +152,7 @@ site. Thanks Tom !
 ### [Citation Name Updater: "CitationNameUpdater"](https://RichardOtter.GitHub.io/#download) <a id="citname"></a>
 <!-- link to web page on this site -->
 
-[ReadMe file](https://github.com/RichardOtter/Genealogy-scripts/blob/{{release_tag}}/Citation%20name%20updater/ReadMe.txt)
+[ReadMe file](https://github.com/RichardOtter/Genealogy-scripts/blob/{{page.release_tag}}/Citation%20name%20updater/ReadMe.txt)
 
 New! Update Citation names using RM v12 CitationName Templates. Also works with
 the default citation names used in RM v11 and earlier.
@@ -160,7 +160,7 @@ the default citation names used in RM v11 and earlier.
 ### [External file info Save: "ExternalFilesInfo"](https://RichardOtter.GitHub.io/#download) <a id="minirep"></a>
 <!-- link to web page on this site -->
 
-[ReadMe file](https://github.com/RichardOtter/Genealogy-scripts/blob/{{release_tag}}/External%20Files%20Info/ReadMe.txt)
+[ReadMe file](https://github.com/RichardOtter/Genealogy-scripts/blob/{{page.release_tag}}/External%20Files%20Info/ReadMe.txt)
 
 App adds a new table to the RM database containing information about the
 external files linked to RM. This nails down what was in the file when it was
@@ -169,7 +169,7 @@ linked and shows changed files.
 ### [Mini report: "MiniReport"](https://RichardOtter.GitHub.io/#download) <a id="minirep"></a>
 <!-- link to web page on this site -->
 
-[ReadMe file](https://github.com/RichardOtter/Genealogy-scripts/blob/{{release_tag}}/Mini%20report/ReadMe.txt)
+[ReadMe file](https://github.com/RichardOtter/Genealogy-scripts/blob/{{page.release_tag}}/Mini%20report/ReadMe.txt)
 
 A simple app that accepts a RIN and places a mini individual report on the
 clipboard.
@@ -177,7 +177,7 @@ clipboard.
 ### [Group Creator/Updater Utility: "GroupFromSQL"](https://RichardOtter.GitHub.io/#download) <a id="group"></a>
 <!-- link to web page on this site -->
 
-[ReadMe file](https://github.com/RichardOtter/Genealogy-scripts/blob/{{release_tag}}/Group%20from%20SQL/ReadMe.txt)
+[ReadMe file](https://github.com/RichardOtter/Genealogy-scripts/blob/{{page.release_tag}}/Group%20from%20SQL/ReadMe.txt)
 
 Update one or many groups in a RootsMagic database from SQL SELECT statements.
 
@@ -196,7 +196,7 @@ These are now included in the download file in the Group From SQL folder.
 ### [Color Code Utility: "ColorFromGroup"](https://RichardOtter.GitHub.io/#download) <a id="color"></a>
 <!-- link to web page on this site -->
 
-[ReadMe file](https://github.com/RichardOtter/Genealogy-scripts/blob/{{release_tag}}/Color%20from%20group/ReadMe.txt)
+[ReadMe file](https://github.com/RichardOtter/Genealogy-scripts/blob/{{page.release_tag}}/Color%20from%20group/ReadMe.txt)
 
 Update the color coding for a group of people in a RootsMagic database.
 Can do many groups in the same run.
@@ -206,7 +206,7 @@ Works well with the GroupFromSQL utility.
 ### [List all citations attached to a person utility: "ListCitationsForPersonID"](https://RichardOtter.GitHub.io/#download) <a id="list-citations"></a>
 <!-- link to web page on this site -->
 
-[ReadMe file](https://github.com/RichardOtter/Genealogy-scripts/blob/{{release_tag}}/List%20citations%20for%20personID/ReadMe.txt)
+[ReadMe file](https://github.com/RichardOtter/Genealogy-scripts/blob/{{page.release_tag}}/List%20citations%20for%20personID/ReadMe.txt)
 
 A simple utility to list all of the source citations connected with a person.
 The user supplies a RIN/PersonID and all citations are listed
@@ -215,7 +215,7 @@ alphabetically in a text file.
 ### [RootsMagic: Change Source for a Citation Utility: "ChangeSrcForCitation"](https://RichardOtter.GitHub.io/#download) <a id="change-src"></a>
 <!-- link to web page on this site -->
 
-[ReadMe file](https://github.com/RichardOtter/Genealogy-scripts/blob/{{release_tag}}/Change%20source%20template/ReadMe.txt)
+[ReadMe file](https://github.com/RichardOtter/Genealogy-scripts/blob/{{page.release_tag}}/Change%20source%20template/ReadMe.txt)
 
 A simple utility to fix a particular kind of data entry mistakes.
 It does lots of error checking to prevent further errors.
@@ -227,7 +227,7 @@ report is shown.
 
 ### [Citation List Modifier Utility: "CitationListModifier"](https://RichardOtter.GitHub.io/#download) <a id="sort"></a>
 
-[ReadMe file](https://github.com/RichardOtter/Genealogy-scripts/blob/{{release_tag}}/Citation%20list%20modifier/ReadMe.txt)
+[ReadMe file](https://github.com/RichardOtter/Genealogy-scripts/blob/{{page.release_tag}}/Citation%20list%20modifier/ReadMe.txt)
 
 A utility to allow the user to modify the citation list shown in the Person Edit
 window.
@@ -236,7 +236,7 @@ It can also re-order the listing of citations attached to Persons, Names, or Fac
 
 ### [Convert Fact to Another Fact Type Utility: "ConvertFact"](https://RichardOtter.GitHub.io/#download) <a id="convert-fact"></a>
 
-[ReadMe file](https://github.com/RichardOtter/Genealogy-scripts/blob/{{release_tag}}/Convert%20fact/ReadMe.txt)
+[ReadMe file](https://github.com/RichardOtter/Genealogy-scripts/blob/{{page.release_tag}}/Convert%20fact/ReadMe.txt)
 
 A utility to convert a fact or set of facts from one fact type to another.\
 Deals correctly with existing witnesses and their roles.\
@@ -246,7 +246,7 @@ as opposed to RM's solution which will convert all facts.
 ### [Change Source Template Already In Use: "ChangeSourceTemplate"](https://RichardOtter.GitHub.io/#download) <a id="change-template"></a>
 <!-- link to web page on this site -->
 
-[ReadMe file](https://github.com/RichardOtter/Genealogy-scripts/blob/{{release_tag}}/Change%20source%20template/ReadMe.txt)
+[ReadMe file](https://github.com/RichardOtter/Genealogy-scripts/blob/{{page.release_tag}}/Change%20source%20template/ReadMe.txt)
 
 A utility to change the source template used by a set of sources.
 
@@ -256,7 +256,7 @@ used to create sources and citations.
 ### [Run SQL On Your Database Utility: "RunSQL"](https://RichardOtter.GitHub.io/#download) <a id="run-sql"></a>
 <!-- link to web page on this site -->
 
-[ReadMe file](https://github.com/RichardOtter/Genealogy-scripts/blob/{{release_tag}}/Run%20SQL/ReadMe.txt)
+[ReadMe file](https://github.com/RichardOtter/Genealogy-scripts/blob/{{page.release_tag}}/Run%20SQL/ReadMe.txt)
 
 This utility is meant to help the novice SQL user get the task done.
 It attempts to eliminate most of the complications found using
