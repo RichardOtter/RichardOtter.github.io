@@ -1,8 +1,8 @@
-# Current Bugs That Annoy Me and a Wish List of Design Changes
+# Current Bugs That Annoy Me and a Wish List of Design Changes and New Features
 
 [Home](https://richardotter.github.io)
 
-Last Updated:  2026-12-12
+Last Updated:  2026-12-14
 
 Applies to RootsMagic on Windows, x64 edition, v 12.1.3
 
@@ -27,7 +27,7 @@ Open any database, or create new one.
 Open any person or create a new one.
 In the Edit Person window, click the + button to add any fact. In the new fact,
 add data to any or all of the fields (date, description, place, place detail,
-proof, primary, private). Without clicking the "check mark" button, add a
+proof, primary, private). Without clicking the "check-mark" button, add a
 Source, Media,  Task, or fact Share. When done, use the Close button to exist
 the Edit Person window.
 
@@ -38,7 +38,8 @@ place, place detail, proven, primary, private is lost.
 
 Workaround:
 
-* after entering data in the Fact or Name fields, click the Check Mark button.
+* after entering data in the Fact or Name fields, click the\
+ check-mark button.
 * after entering a Source, Media,  Task, or Share, use the < button to display
   the Fact/Name data before using the Close button.
 * after entering a Source, Media,  Task, or Share, click on a different Fact on
@@ -68,9 +69,16 @@ window below others because it is a modal window that should always stay on top.
 The problem mostly (but not exclusively) occurs for me when rapidly switching
 between Chrome and RM in copy and pasting operations.
 
+### Windows Clipboard Manager window placement
+
+When the Win+V keys are pressed, the clipboard manager window appears near the
+data entry position. When used in RM, it appears at the extreme bottom right side
+of the monitor making it much less convenient.
+
 ### Media Tab
 
-Left and right side panel selections in Media Tab not always synchronized.
+Left and right side panel selections in Media Tab not always synchronized. This
+seems to have already improved from previous versions.
 
 RM Media refresh bug
 
@@ -89,36 +97,37 @@ Left click the mouse anywhere else on the window to dismiss the context menu.
 
 ### Note editor
 
-Assumes that typed text, e.g. &lt;b>, is formatting code.
-Formatting codes should not be user enter-able in text mode. If formatting codes
-need to be visible, there should be a "show formatting codes" mode.
+The editor assumes that typed text, e.g. \<b>, is formatting code, even when not
+followed by the terminator \</b>.
+Formatting codes should not be user enter-able
+in text mode. If formatting codes need to be visible, there should be a "show
+formatting codes" mode.
 
 Without the separation of modes, there is a class of text that the user is not
-allowed to use.
+allowed to use. There does not appear to be a workaround except to encode using HTML escape codes.
+
+### Allow mono spaced font in Note editor
+
+Allowing the use of a mono spaced font would be a big help when transcribing
+data and making tables./
+This was allowed in RM v7 and earlier.
 
 ### Fact description
 
 All characters after a "<" character are not displayed in person edit main
 panel.\
-This is also true in DNA Label2 field. Probably others as well.
+This is also true in DNA Label2 field. Probably others as well.\
+Probably display is expecting HTML. Encode data before display.
 
-### Merge Citations
+Workaround\
+When it is important, use the HTML code "\&lt;".
 
-Open the Sources tab from the main window.\
-Select any source.\
-Open the selected source's list of citations.\
-Select any citation.\
-Select the Merge citations command from the three dot menu.\
-A list of all of the citations belonging to the selected source is displayed.
-As expected.\
-In the search box within the merge citations window, enter a broad search term,
-such as the letter 'a'.\
-A much larger list of citations with with to merge is displayed, mostly from
-other sources.
+Question: Why does the & character work as expected?
 
-Can one merge citations when they are from different sources? If only citations
-from sources based on the same Source Template were shown, that would make
-sense.
+### Merge Citations Search not working
+
+The search box in the merge citations box does nothing (probably turned off due
+to hiding a previous big in the same window.)
 
 ### Field and Note Editing
 
@@ -134,13 +143,8 @@ not recognize ISO 8601 dates on input.
 ### UTCModDate in the PersonTable
 
 Some RM code is still updating this as an integer giving only day level precision.
-Should use the usual floating point number to get second level precision 
+Should use the usual floating point number to get second level precision
 (important for sorting).
-
-### UTCModDate on some person records only has date, no time
-Not clear how this happens. Initial creation seems to add time, but not all
-methods of adding have been checked. Could be a subsequent update of the
-UTCModDate that just uses date.
 
 ## Design-Change Wish List
 
@@ -168,7 +172,7 @@ time users)
 
 Get rid of de-normalized birth and death columns in NameTable. Causes continual
 tech support questions when they get out of synch. Especially odd when a person
-has alternate names.Also prevent displaying uncertainty of a date when only the
+has alternate names. Also prevents displaying uncertainty of a date when only the
 NameTable data is used.
 
 ### Data constraints
@@ -179,7 +183,7 @@ fields of value 0.
 
 ### Non use of Null values
 
-Why does RM never use the important concept of Null data in a field. Instead,
+Why does RM never use the important database concept of Null data in a field. Instead,
 RM uses 0 which lead to bugs.
 
 ### Sort children
@@ -189,6 +193,80 @@ Use Birth Sort date for arranging children on screen and in reports.
 ### Sort marriages
 
 Use Marriage Sort date for arranging marriages on screen and in reports.
+
+
+## New Feature Wish List
+
+### Make all tables sortable
+
+Modern dev platforms make this easy, many allowing multi column ordering.
+
+### New sort options for tables
+Most of the lists shown in RM would benefit from the addition of a sort method which helps the user find the record they were just working on, or had recently added.
+Specifically -Places list, Source list, Citations list, Media list,Task list.
+
+I'd like to see sort by the primary key, which would bring the last added records to the top and the UTCModDate, which would help find the last edited records.
+
+The problem being solved is when I am editing the record field of the list which is determining the sort order, say in the places list, I edit the Name field and I make an erroneous edit. The record now resorts and it can be very difficult to find again.
+
+Another example is also for places. After I have my place list all cleaned up and to my liking and I import record from Ancestry etc., new place records are created which likely will also need cleanup. It would be great if the newly added places were all together in the sorted list.
+
+
+### All numeric date interpretation
+
+RM v11 has a preference setting for how it interprets
+all numeric dates. The options are-
+Use system settings
+5/10/1959 means 10 May 1959
+5/10/1959 means 5 Oct 1959
+
+Looking at options 2 and 3, they deal with the ordering of
+month and day in all numeric dates.
+
+I don't understand why there are so many sources out there
+that use all numeric dates, but we have to deal with them.
+
+
+I deal with entering data form multiple countries using both formats.
+
+I'd like to suggest a third preference option in which
+neither ordering is assumed. All numeric dates would be accepted
+as text input and left as is. (unless on of the 2 digit parts is greater that 13 forcing it it be a day number).
+
+The user would then have to resolve the ambiguity by
+changing one of the numbers to a text month string.
+
+This is the easiest to implement enhancement.
+
+I'd suggest that how Ancestry.com accepts user input
+dates would be optimal, but much more difficult to program
+
+SIDE NOTE-
+The option to "Use system settings" is not well defined.
+
+I set my Windows 11 setting-
+Settings=>Time & language=>Date & Time=>Format=>Short Date
+to  YYYY-MM-DD but RM does not accept dates in that
+format nor outputs dates in that format.
+
+
+
+### Allow use of an external editor instead of the RM Note editor
+
+Many apps allow specification of the editor to be used.
+
+### Expose Primary Keys
+
+Add an option so that when a control key is held and mouse hovers over a record,
+that record's primary database key is displayed. Cold be hidden for RM internal
+use and disclosed on case by case.
+
+### Allow command line options
+
+I would like to specify the database to open on the command line.
+
+### Duplicates in PlaceList
+Add an AI assisted option to look for possible duplicates in Places List
 
 ### RMNOCASE transparency
 
@@ -205,96 +283,6 @@ Or some other way that will guarantee the full index is searched- name name or R
 Currently-\
 Control-F almost works, but the People List could be filtered.
 
+Control-F almost works, but the People List could be filtered.
+
 Control-S is not bad, but it is not an index, which has advantages over search.
-
-## New Feature Wish List
-
-### Make all tables sortable
-
-Modern dev platforms make this easy.
-
-### New sort options for lists
-
-Most of the lists shown in RM would benefit from the addition of a sort method
-which helps the user find the record they were just working on, or had recently
-added. Specifically -Places list, Source list, Citations list, Media list,Task
-list.
-
-I'd like to see sort by the primary key, which would bring the last added
-records to the top and the UTCModDate, which would help find the last edited
-records.
-
-The problem being solved is when I am editing the record field of the list which
-is determining the sort order, say in the places list, I edit the Name field and
-I make an erroneous edit. The record now resorts and it can be very difficult to
-find again.
-
-Another example is also for places. After I have my place list all cleaned up
-and to my liking and I import record from Ancestry etc., new place records are
-created which likely will also need cleanup. It would be great if the newly
-added places were all together in the sorted list.
-
-Add a sort option to most views that allows sorting by UTCModDate. This would
-move the last edited row to the top of the list.
-
-### All numeric date interpretation
-
-RM v11 has a preference setting for how it interprets
-all numeric dates. The options are-
-Use system settings
-5/10/1959 means 10 May 1959
-5/10/1959 means 5 Oct 1959
-
-Looking at options 2 and 3, they deal with the ordering of
-month and day in all numeric dates.
-
-I don't understand why there are so many sources out there
-that use all numeric dates, but we have to deal with them.
-
-I deal with entering data form countries using both orderings.
-
-I'd like to request a third preference option in which
-neither ordering is assumed. All numeric dates would be accepted
-as text input and left as is.
-The user would then have to resolve the ambiguity by
-changing one of the numbers to a text month string.
-
-This is the easiest to implement enhancement.
-
-I'd suggest that how Ancestry.com accepts user input
-dates would be optimal, but much more difficult to program
-
-The difficulty arises when copying and pasting into date
-fields from sources that use all numeric dates. Sometimes
-the date is interpreted in the wrong way and it's up to
-the user to notice and fix.
-
-I understand, and appreciate, that the format selected
-is overridden by an input that could only be interpreted
-by the reverse ordering.
-
-SIDE NOTE-
-The option to "Use system settings" is not well defined.
-
-I set my Windows 11 setting- 
-Settings=>Time & language=>Date & Time=>Format=>Short Date
-to  YYY-MM-DD but RM does not accept dates in that
-format nor outputs dates in that format.
-
-So I'm not clear what this option means.
-
-### Allow use of an external editor instead of the Note editor
-
-### Expose Primary Keys
-
-Add an option so that when a control key is held and mouse hovers over a record,
-that record's primary database key is displayed. Cold be hidden for RM internal
-use and disclosed on case by case.
-
-### Allow command line options
-
-I would like to specify the database to open on a command line.
-
-### Duplicates in PlaceList
-Add an AI assisted option to look for possible duplicates in Places List
-
