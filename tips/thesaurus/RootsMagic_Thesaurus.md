@@ -1,11 +1,11 @@
 ---
-title: Roots Magic Thesaurus / Glossery
+title: Roots Magic Thesaurus / Glossary
 ---
 [Home](https://richardotter.github.io)
 
 # Roots Magic Thesaurus
 
-### Fact  =  Event  = Tag
+### Fact  =  Event  =  Tag
 
 Stored in database table EventTable\
 RM uses the term Fact for the items that are attached in the person edit window
@@ -14,13 +14,13 @@ RM uses the term Fact for the items that are attached in the person edit window
 
 RM File Properties and Enhanced properties list call them Events.
 Other software use the terms 'Event" or "Tag"\
-Some software differentiates between an Event having a date and a Fact not having a date.
-
+Some software differentiates between an Event having a date and a Fact not having a date.\
+Note that the Edit Person window shows not only items from the EventTable
+but also names from the NameTable and Associations from the FANTable.
 
 ### Master Source  =  Source
 
 ### Source Detail  =  Citation
-
 
 ### Advanced Search item:  name = Master Source - Source Name 
 
